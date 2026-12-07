@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YatraMate-Explore India,Your Way</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Chivo+Mono:ital,wght@0,100..900;1,100..900&family=Edu+QLD+Hand:wght@400..700&family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .places-top {
+            background-color: #1E3F42;
+            text-align: center;
+            padding: 50px 30px;
+        }
+
+        .places-top h1 {
+            font-family: "Playfair Display", serif;
+            color: #F9F6F0;
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        .city-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .tab-btn {
+            font-family: cursive;
+            font-weight: bolder;
+            background-color: #F9F6F0;
+            color: #1E3F42;
+            border: none;
+            border-radius: 30px;
+            padding: 20px 30px;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background-color: #FCA311;
+        }
+
+        .city-box {
+            display: none;
+            padding: 45px 60px;
+            background-color: #F9F6F0;
+        }
+
+        #goa {
+            display: block;
+        }
+
+        .city-overview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .city-overview img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 18px;
+            display: block;
+        }
+
+        .overview-text h2 {
+            font-family: "Playfair Display", serif;
+            color: #1E3F42;
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .overview-text p {
+            font-family: "Jost", sans-serif;
+            color: #444;
+            font-size: 1.95rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .quick-info {
+            background-color: #E6EFEF;
+            color: #1E3F42;
+            padding: 10px 20px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+        }
+
+        .city-places {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        .place-card {
+            background-color: #FFF8EC;
+            border: 2px solid #1E3F42;
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .place-card h3 {
+            font-family: "Playfair Display", serif;
+            color: #1E3F42;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .place-card ul {
+            padding-left: 10px;
+            font-weight: bolder;
+            font-family: "Source Code Pro", monospace;
+            font-size: 1.1rem;
+            color: #444;
+            line-height: 1.2;
+        }
+
+        .place-card li {
+            margin-bottom: 10px;
+        }
+
+        .enquiry-form{
+            background-color: #E6EFEF;
+            padding: 55px 25px;
+        }
+        .form-holder{
+            background-color: #F9F6F0;
+            border: 2px solid #1E3F42;
+            border-radius: 10px;
+            padding: 25px;
+            margin:0 auto;
+        }
+        .form-holder h2{
+            font-family: "Playfair Display", serif;
+            color: #4c1919;
+            font-size: 2.2rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .form-sub-info{
+            font-family: "Jost", sans-serif;
+            color: #444;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        #tripform label{
+            display: block;
+            font-family: "Jost", sans-serif;
+            font-weight: 600;
+            color: #a41717;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        #tripform input,select,textarea{
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            border: 1.5px solid #1E3F42;
+            border-radius: 10px;
+            background-color: #ffffff;
+            font-family: "Jost", sans-serif;
+            font-size: 1rem;
+            color: #1E3F42;
+        }
+        .submit-btn{
+            width: 100%;
+            padding: 12px;
+            background-color: #1E3F42;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: #FCA311;
+            font-family: "Jost", sans-serif;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+        .submit-btn i {
+            font-size: 1.5rem;
+            color: #25D366;
+        }
+
+
+    </style>
+</head>
+
+<body>
+    <!-- NAVIGATION BAR -->
+    <header class="nav">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="YatraMate Mountain Travel Logo.png" alt="YatraMate-Logo">
+            </a>
+            <nav class="page-links">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="places.html">Places</a></li>
+                    <li><a href="about-us.html">About Us</a></li>
+                </ul>
+            </nav>
+            <nav class="button-links">
+                <button class="plan-trip"><a href="places.html">Plan Your Trip</a></button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="places-top">
+            <h1>Explore Destinations</h1>
+            <div class="city-tabs">
+                <button class="tab-btn active" onclick="showCity('goa',this)">Goa</button>
+                <button class="tab-btn" onclick="showCity('manali',this)">Manali</button>
+                <button class="tab-btn" onclick="showCity('ladakh',this)">Ladakh</button>
+                <button class="tab-btn" onclick="showCity('jaipur',this)">Jaipur</button>
+                <button class="tab-btn" onclick="showCity('banaras',this)">Banaras</button>
+                <button class="tab-btn" onclick="showCity('rishikesh',this)">Rishikesh</button>
+            </div>
+        </section>
+        <section class="city-box" id="goa">
+            <div class="city-overview">
+                <img src="goa-beach.webp" alt="goa-beach">
+                <div class="overview-text">
+                    <h2>Goa</h2>
+                    <p>Beaches, forts &amp; the Arabian Sea coastline — lively beach shacks in the north, quieter
+                        beaches in the south, and old Portuguese heritage.</p>
+                    <p class="quick-info"><strong>Best Time:</strong>Nov-Feb &nbsp;|&nbsp;<strong>Good
+                            For:</strong>Beach Lovers,friends &amp;couples.</p>
+                </div>
+            </div>
+
+            <div class="city-places">
+                <div class="place-card">
+                    <h3>Top Places To Visit !!</h3>
+                    <ul>
+                        <li><strong>Fort Aguda</strong></li>
+                        <li><strong>Old Goa churches</strong></li>
+                        <li><strong>Anjuna & Calangute</strong></li>
+                        <li><strong>Dudhsagar Falls</strong></li>
+                    </ul>
+                </div>
+                <div class="place-card">
+                    <h3>Things to Do</h3>
+                    <ul>
+                        <li>Water sports (parasailing, jet-skiing, banana boat rides)</li>
+                        <li>Sunset cruises on the Mandovi River</li>
+                        <li>Exploring Old Goa's Portuguese-era lanes</li>
+                        <li>Anjuna flea market &amp; night markets</li>
+                    </ul>
+                </div>
+                <div class="place-card">
+                    <h3>Places to Stay</h3>
+                    <ul>
+                        <li>Panaji Residency</li>
+                        <li>Calangute Residency</li>
+                        <li>Old Goa Residency</li>
+                        <li>Mayem Lake View</li>
+                        <li>Alila Diwa Goa</li>
+                        <li>The Hosteller Goa</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <section class="city-box" id="manali">
+            <div class="city-overview">
+                <img src="manali-beauty.webp" alt="manali-beauty">
+                <div class="overview-text">
+                    <h2>Manali</h2>
+                    <p>Snowy peaks, scenic valleys and unforgettable Himalayan adventures</p>
+                    <p class="quick-info"><strong>Best Time:</strong>Mar-Jun &amp;Dec – Feb &nbsp;|&nbsp;<strong>Good
+                            For:</strong>Family,friends group &amp;couples.</p>
+                </div>
+            </div>
+            <div class="city-places">
+                <div class="place-card">
+                    <h3>Top Places To Visit !!</h3>
+                    <ul>
+                        <li><strong>Hadimba Devi Temple</strong></li>
+                        <li><strong>Solang Valley</strong></li>
+                        <li><strong>Jogini Waterfall</strong></li>
+                        <li><strong>Naggar Castle</strong></li>
+                    </ul>
+                </div>
+                <div class="place-card">
+                    <h3>Things to Do</h3>
+                    <ul>
+                        <li>Hot water spring visit at Vashisht</li>
+                        <li>Café-hopping local shopping in the Old Manali market</li>
+                        <li>Short treks to Jogini Falls or around Old Manali</li>
+                        <li>Paragliding, zorbing &amp;other adventure sports in Solang Valley</li>
+                    </ul>
+                </div>
+                <div class="place-card">
+                    <h3>Places to Stay</h3>
+                    <ul>
+                        <li>Welcomhotel by ITC Hotels, Hamsa Manali</li>
+                        <li>Span Resort &amp; Spa</li>
+                        <li>ManuAllaya</li>
+                        <li>The Orchard Greens</li>
+                        <li>The Himalayan</li>
+                        <li>Johnson Lodge &amp; Spa</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <section class="city-box" id="ladakh">
+            <div class="city-overview">
+                <img src="ladakh-beauty.webp" alt="ladkah-beauty">
+                <div class="overview-text">
+                    <h2>Ladakh</h2>
+                    <p>Dramatic landscapes, crystal-clear lakes and unforgettable road trips</p>
+                    <p class="quick-info"><strong>Best Time:</strong>May-Sep &nbsp;|&nbsp;<strong>Good
+                            For:</strong>Adventure Seekers,Solo Travellers &amp;road-trippers.</p>
+                </div>
+            </div>
+
+            <div class="city-places">
+                <div class="place-card">
+                    <h3>Top Places To Visit !!</h3>
+                    <ul>
+                        <li><strong>Khardung La route</strong></li>
+                        <li><strong>Nubra Valley</strong></li>
+                        <li><strong>Thiksey & Hemis monasteries</strong></li>
+                        <li><strong>Leh Palace</strong></li>
+                    </ul>
+                </div>
+                <div class="place-card">
+                    <h3>Things to Do</h3>
+                    <ul>
+                        <li>Mountain biking and motorbiking on high-altitude passes</li>
+                        <li>Camping and stargazing in Nubra Valley</li>
+                        <li>Short treks and Pangong Lake day trips (seasonal)</li>
+                        <li>Monastery visits and local Ladakhi culture walks</li>
+                    </ul>
+                </div>
+                <div class="place-card">
+                    <h3>Places to Stay</h3>
+                    <ul>
+                        <li>The Grand Dragon Ladakh</li>
+                        <li>The Indus Valley</li>
+                        <li>Singge Palace</li>
+                        <li>The Abduz</li>
+                        <li>Ladakh Sarai</li>
+                        <li>Chamba Camp Thiksey</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <section class="city-box" id="jaipur">
+            <div class="city-overview">
+                <img src="jaipur-night.webp" alt="jaipur-night">
+                <div class="overview-text">
+                    <h2>Jaipur</h2>
+                    <p>Royal palaces, colourful bazaars and the vibrant heritage of Rajasthan</p>
+                    <p class="quick-info"><strong>Best Time:</strong>Oct – Mar &nbsp;|&nbsp;<strong>Good
+                            For:</strong>Families, friend groups &amp; heritage lovers</p>
+                </div>
+            </div>
+
+            <div class="city-places">
+                <div class="place-card">
+                    <h3>Top Places To Visit !!</h3>
+                    <ul>
+                        <li><strong>Nahargarh Fort</strong></li>
+                        <li><strong>Jal Mahal</strong></li>
+                        <li><strong>Jantar Mantar</strong></li>
+                        <li><strong>Hawa Mahal</strong></li>
+                    </ul>
+                </div>
+                <div class="place-card">
+                    <h3>Things to Do</h3>
+                    <ul>
+                        <li>Exploring forts and palaces across the city and surrounding hills</li>
+                        <li>Shopping for block-print textiles, jewellery, and handicrafts in the old-city bazaars</li>
+                        <li>Sunset views from Nahargarh Fort overlooking the Pink City</li>
+                        <li>Sampling Rajasthani thalis and street food</li>
+                    </ul>
+                </div>
+                <div class="place-card">
+                    <h3>Places to Stay</h3>
+                    <ul>
+                        <li>ITC Rajputana</li>
+                        <li>Royal Heritage Haveli</li>
+                        <li>Samode Haveli</li>
+                        <li>Alsisar Haveli</li>
+                        <li>Arya Niwas</li>
+                        <li>WelcomHeritage Traditional Haveli</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <section class="city-box" id="banaras">
+            <div class="city-overview">
+                <img src="banaras-scene.webp" alt="banaras-scene">
+                <div class="overview-text">
+                    <h2>Banaras</h2>
+                    <p>Ancient ghats, soulful traditions and the timeless charm of Kashi</p>
+                    <p class="quick-info"><strong>Best Time:</strong>Oct – Mar &nbsp;|&nbsp;<strong>Good
+                            For:</strong>Families, solo travellers &amp; culture seekers</p>
+                </div>
+            </div>
+            <div class="city-places">
+                <div class="place-card">
+                    <h3>Top Places To Visit !!</h3>
+                    <ul>
+                        <li><strong>Kashi Vishwanath Temple</strong></li>
+                        <li><strong>Ramnagar Fort</strong></li>
+                        <li><strong>Dashashwamedh Ghat</strong></li>
+                        <li><strong>Assi Ghat</strong></li>
+                    </ul>
+                </div>
+                <div class="place-card">
+                    <h3>Things to Do</h3>
+                    <ul>
+                        <li>Sunrise boat ride along the ghats on the Ganga</li>
+                        <li>Walking tours through the old city's lanes and temples</li>
+                        <li>Attending the evening Ganga Aarti at Dashashwamedh Ghat</li>
+                        <li>A half-day excursion to the Buddhist site of Sarnath</li>
+                    </ul>
+                </div>
+                <div class="place-card">
+                    <h3>Places to Stay</h3>
+                    <ul>
+                        <li>Taj Ganges</li>
+                        <li>BrijRama Palace</li>
+                        <li>Palace on Ganges</li>
+                        <li>Hotel Ganges View</li>
+                        <li>Hotel Haifa</li>
+                        <li>The Kashi Residency</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <section class="city-box" id="rishikesh">
+            <div class="city-overview">
+                <img src="rishikesh-scene.webp" alt="rishikesh-scene">
+                <div class="overview-text">
+                    <h2>Rishikesh</h2>
+                    <p>River adventures, peaceful ashrams and breathtaking mountain views</p>
+                    <p class="quick-info"><strong>Best Time:</strong>Oct – Mar &nbsp;|&nbsp;<strong>Good
+                            For:</strong>Solo travellers &amp; adventure-seeking friend groups</p>
+                </div>
+            </div>
+            <div class="city-places">
+                <div class="place-card">
+                    <h3>Top Places To Visit !!</h3>
+                    <ul>
+                        <li><strong>Triveni Ghat</strong></li>
+                        <li><strong>Shivpuri river stretch</strong></li>
+                        <li><strong>Neelkanth Mahadev Temple</strong></li>
+                        <li><strong>Beatles Ashram</strong></li>
+                    </ul>
+                </div>
+                <div class="place-card">
+                    <h3>Things to Do</h3>
+                    <ul>
+                        <li>Yoga and meditation sessions at ashrams along the riverbank</li>
+                        <li>Evening Ganga Aarti at Triveni Ghat or Parmarth Niketan</li>
+                        <li>White-water rafting on the Ganga (seasonal, grade-dependent rapids)</li>
+                        <li>Cliff jumping and river-side camping near Shivpuri</li>
+                    </ul>
+                </div>
+                <div class="place-card">
+                    <h3>Places to Stay</h3>
+                    <ul>
+                        <li>Aloha on the Ganges</li>
+                        <li>Ganga Kinare</li>
+                        <li>EllBee Ganga View</li>
+                        <li>Sanskriti Vedic Retreat</li>
+                        <li>Zostel Rishikesh</li>
+                        <li>Shivpuri riverside camps</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <section id="enquiry" class="enquiry-form">
+        <div class="form-holder">
+                <h2>Ready to Explore India?</h2>
+                <p class="form-sub-info">Got a destination in mind? Drop your travel details below and send your enquiry straight on WhatsApp
+                    — no booking, no payment.</p>
+            <form  id="tripform" onsubmit="sendToWhatsApp(event)">
+            <label for="name">Full Name</label>
+            <input type="text" name="name" id="name" placeholder="enter your name" required>
+            <label for="phone">WhatsApp / Contact Number</label>
+            <input type="tel" name="phone" id="phone" placeholder="enter your 10 digit number "required>
+            <label for="city">Destination City</label>
+            <select id="city" required>
+                <option value="Goa">Goa</option>
+                <option value="Manali">Manali</option>
+                <option value="Rishikesh">Rishikesh</option>
+                <option value="Banaras">Banaras</option>
+                <option value="Ladakh">Ladakh</option>
+                <option value="Jaipur">Jaipur</option>
+            </select>
+            <label for="date">Preferred Travel Date:</label>
+            <input type="date" name="date" id="date" required>
+            <label for="travellers">Number of Travellers:</label>
+            <input type="number" id="travellers" min="1" value="2" max="15" required>
+            <label for="duration">Trip Duration</label>
+            <select name="duration" id="duration" required>
+                <option value="2-3 Days">2-3 Days</option>
+                <option value="4-5 Days">4-5 Days</option>
+                <option value="6+ Days">6+ Days</option>
+            </select>
+            <label for="budget">Choose Your Budget:</label>
+            <select name="budget" id="budget">
+                <option value="Budget-friendly">Budget-friendly</option>
+                <option value="Mid budget">Mid budget</option>
+                <option value="Premium">Premium</option>
+            </select>
+            <label for="note">Anything else we should know?</label>
+            <textarea name="note" id="note" rows="4" placeholder="Add context, questions, or the kind of trip you're picturing."></textarea>
+            <button type="submit" class="submit-btn">Send Enquiry on WhatsApp<i class="fa-brands fa-whatsapp"></i></button>
+            </form>
+        </div>
+        </section>
+    </main>
+
+
+    <footer class="end-index">
+        <h3>YatraMate</h3>
+        <p class="footer-tagline">Aapki Journey Banaye Assan.</p>
+        <p class="footer-project">College Project:Startup Company Website(HTML, CSS &amp; JavaScript)</p>
+        <p class="footer-copyright">&copy; 2026 YatraMate. All rights reserved.</p>
+    </footer>
+    <!-- Back to Top Button -->
+    <button id="topBtn" onclick="goToTop()">&uarr;</button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
